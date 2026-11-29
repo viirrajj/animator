@@ -127,17 +127,17 @@ fn wordmark_glyphs(
   scale: Float,
   reversed: List(List(Point)),
 ) -> List(List(Point)) {
-  case index == 12 {
+  case index == 11 {
     True -> {
       let decoration = [
-        [Point(center.x -. 310.0 *. scale, center.y +. 52.0 *. scale), Point(center.x +. 310.0 *. scale, center.y +. 52.0 *. scale)],
-        [Point(center.x -. 310.0 *. scale, center.y +. 52.0 *. scale), Point(center.x -. 286.0 *. scale, center.y +. 38.0 *. scale)],
-        [Point(center.x +. 310.0 *. scale, center.y +. 52.0 *. scale), Point(center.x +. 286.0 *. scale, center.y +. 38.0 *. scale)],
+        [Point(center.x -. 260.0 *. scale, center.y +. 52.0 *. scale), Point(center.x +. 260.0 *. scale, center.y +. 52.0 *. scale)],
+        [Point(center.x -. 260.0 *. scale, center.y +. 52.0 *. scale), Point(center.x -. 236.0 *. scale, center.y +. 38.0 *. scale)],
+        [Point(center.x +. 260.0 *. scale, center.y +. 52.0 *. scale), Point(center.x +. 236.0 *. scale, center.y +. 38.0 *. scale)],
       ]
       list.append(list.reverse(reversed), decoration)
     }
     False -> {
-      let offset = int.to_float(index * 52 - 306) *. scale
+      let offset = int.to_float(index * 52 - 280) *. scale
       let glyph = list.map(glyph_segments(index), fn(stroke) {
         list.map(stroke, fn(pair) {
           let #(x, y) = pair
@@ -149,19 +149,19 @@ fn wordmark_glyphs(
   }
 }
 
-/// Single-stroke block lettering for JOHN DE NERO. Spaces occupy empty slots.
+/// Single-stroke block lettering for JOHN DENERO. The empty fifth slot is a word space.
 fn glyph_segments(index: Int) -> List(List(#(Float, Float))) {
   case index {
     0 -> [[#(0.0, -34.0), #(40.0, -34.0), #(40.0, 18.0), #(30.0, 34.0), #(10.0, 34.0), #(0.0, 24.0)]] // J
     1 -> [[#(10.0, -34.0), #(30.0, -34.0), #(40.0, -24.0), #(40.0, 24.0), #(30.0, 34.0), #(10.0, 34.0), #(0.0, 24.0), #(0.0, -24.0), #(10.0, -34.0)]] // O
-    2 -> [[#(0.0, -34.0), #(0.0, 34.0)], [#(40.0, -34.0), #(40.0, 34.0)], [#(0.0, 0.0), #(40.0, 0.0)]] // H
+    2 -> [[#(0.0, -34.0), #(0.0, 34.0), #(20.0, 0.0), #(40.0, 34.0), #(40.0, -34.0)]] // H
     3 -> [[#(0.0, 34.0), #(0.0, -34.0), #(40.0, 34.0), #(40.0, -34.0)]] // N
     5 -> [[#(0.0, 34.0), #(0.0, -34.0), #(20.0, -34.0), #(40.0, -20.0), #(40.0, 20.0), #(20.0, 34.0), #(0.0, 34.0)]] // D
     6 -> [[#(40.0, -34.0), #(0.0, -34.0), #(0.0, 34.0), #(40.0, 34.0)], [#(0.0, 0.0), #(30.0, 0.0)]] // E
-    8 -> [[#(0.0, 34.0), #(0.0, -34.0), #(40.0, -34.0), #(40.0, -8.0), #(28.0, 0.0), #(0.0, 0.0)], [#(18.0, 0.0), #(40.0, 34.0)]] // R
-    9 -> [[#(40.0, -34.0), #(0.0, -34.0), #(0.0, 34.0), #(40.0, 34.0)], [#(0.0, 0.0), #(30.0, 0.0)]] // E
-    10 -> [[#(0.0, 34.0), #(0.0, -34.0), #(40.0, 34.0), #(40.0, -34.0)]] // N
-    11 -> [[#(10.0, -34.0), #(30.0, -34.0), #(40.0, -24.0), #(40.0, 24.0), #(30.0, 34.0), #(10.0, 34.0), #(0.0, 24.0), #(0.0, -24.0), #(10.0, -34.0)]] // O
+    7 -> [[#(0.0, 34.0), #(0.0, -34.0), #(40.0, 34.0), #(40.0, -34.0)]] // N
+    8 -> [[#(40.0, -34.0), #(0.0, -34.0), #(0.0, 34.0), #(40.0, 34.0)], [#(0.0, 0.0), #(30.0, 0.0)]] // E
+    9 -> [[#(0.0, 34.0), #(0.0, -34.0), #(40.0, -34.0), #(40.0, -8.0), #(28.0, 0.0), #(0.0, 0.0)], [#(18.0, 0.0), #(40.0, 34.0)]] // R
+    10 -> [[#(10.0, -34.0), #(30.0, -34.0), #(40.0, -24.0), #(40.0, 24.0), #(30.0, 34.0), #(10.0, 34.0), #(0.0, 24.0), #(0.0, -24.0), #(10.0, -34.0)]] // O
     _ -> []
   }
 }

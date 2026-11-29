@@ -5,9 +5,9 @@ A browser based drawing animator built with Gleam. Write a `draw` function and w
 ## Features
 
 - Animated lines with play, pause, reverse, reset, speed, and shape controls
-- Quadratic curves, circles, expanding spirals, and a stylized JOHN DE NERO wordmark
+- Quadratic curves, circles, expanding spirals, and a stylized JOHN DENERO wordmark
 - Six selectable colors for the extended shapes
-- Built-in examples including `nebula_spiral` and `john_de_nero`
+- Built-in examples including `nebula_spiral`, `koch_iceflake`, and `john_denero`
 - Browser saved drawings and canvas-only WebM recording
 
 ## Run locally

@@ -94,7 +94,7 @@ fn functions() -> List(RefEntry) {
     ),
     RefEntry(
       "JohnDeNero(center, scale, palette)",
-      "a stylized, animated JOHN DE NERO wordmark",
+      "a stylized, animated JOHN DENERO wordmark",
     ),
     RefEntry(
       "Path(shape, start: Int, end: Int, thickness: Int)",
