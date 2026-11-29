@@ -1,0 +1,60 @@
+name: Publish Animator to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Install Gleam
+        uses: erlef/setup-beam@v1
+        with:
+          gleam-version: "1.19.2"
+          otp-version: false
+          version-type: strict
+
+      - name: Download project dependencies
+        run: gleam deps download
+
+      - name: Build the browser app
+        run: gleam build --target javascript
+
+      - name: Assemble the Pages site
+        run: |
+          mkdir -p _site/build/dev
+          cp index.html animator.css _site/
+          cp -R build/dev/javascript _site/build/dev/
+          find _site/build/dev/javascript -type f \( -name '*.map' -o -name '*.gleam' -o -name '*.erl' \) -delete
+          touch _site/.nojekyll
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the site
+        id: deployment
+        uses: actions/deploy-pages@v4
